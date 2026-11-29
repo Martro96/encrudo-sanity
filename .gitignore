@@ -15,3 +15,6 @@
 .DS_Store
 .vercel
 .netlify
+
+# Local dataset exports (sanity dataset export) - never commit content dumps
+*.tar.gz
