@@ -1,12 +1,13 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {HomeIcon} from '@sanity/icons/Home'
 import {PackageIcon} from '@sanity/icons/Package'
 import {TagIcon} from '@sanity/icons/Tag'
 import {TagsIcon} from '@sanity/icons/Tags'
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
-export const SINGLETON_TYPES = new Set(['homePage', 'projectPage', 'siteSettings'])
+export const SINGLETON_TYPES = new Set(['homePage', 'projectPage', 'siteSettings', 'shippingSettings'])
 
 const singleton = (S: StructureBuilder, typeName: string, title: string, icon: typeof HomeIcon) =>
   S.listItem()
@@ -53,5 +54,6 @@ export const structure: StructureResolver = (S) =>
       singleton(S, 'projectPage', 'Proyecto', DocumentTextIcon),
 
       S.divider().title('Configuración'),
+      singleton(S, 'shippingSettings', 'Configuración de envíos', EarthGlobeIcon),
       singleton(S, 'siteSettings', 'Ajustes del sitio', CogIcon),
     ])
